@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comedor Comunitario | Gestión de Raciones</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">CC</div>
+                <div>
+                    <h2>Comedor</h2>
+                    <span>Gestión comunitaria</span>
+                </div>
+            </div>
+
+            <nav class="navigation">
+                <button class="nav-button active" data-screen="home">
+                    <span>▦</span> Panel principal
+                </button>
+                <button class="nav-button" data-screen="records">
+                    <span>♧</span> Raciones
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                Sistema de demostración
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">GESTIÓN DIARIA</p>
+                    <h1 id="page-title">Panel principal</h1>
+                    <p class="subtitle">Control de asignación y entrega de raciones</p>
+                </div>
+
+                <button class="btn btn-primary" id="btn-new">
+                    + Nueva asignación
+                </button>
+            </header>
+
+            <!-- PANEL PRINCIPAL -->
+            <section id="screen-home" class="screen active">
+
+                <div class="welcome-card">
+                    <div>
+                        <p class="welcome-label">JORNADA DEL COMEDOR</p>
+                        <h2>Una mejor organización, una mejor atención.</h2>
+                        <p>Administra las raciones previstas y registra cada entrega.</p>
+                    </div>
+                    <div class="welcome-icon">🍲</div>
+                </div>
+
+                <div class="metrics">
+                    <article class="metric-card">
+                        <span class="metric-label">Previstas</span>
+                        <strong id="metric-planned">180</strong>
+                        <span class="metric-description">Raciones del día</span>
+                    </article>
+
+                    <article class="metric-card">
+                        <span class="metric-label">Asignadas</span>
+                        <strong id="metric-assigned">0</strong>
+                        <span class="metric-description">Raciones registradas</span>
+                    </article>
+
+                    <article class="metric-card">
+                        <span class="metric-label">Entregadas</span>
+                        <strong id="metric-delivered">0</strong>
+                        <span class="metric-description">Raciones retiradas</span>
+                    </article>
+
+                    <article class="metric-card">
+                        <span class="metric-label">Disponibles</span>
+                        <strong id="metric-remaining">180</strong>
+                        <span class="metric-description">Cupo sin asignar</span>
+                    </article>
+                </div>
+
+                <div class="content-grid">
+
+                    <section class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Registros de la jornada</h2>
+                                <p>Consulta y actualiza las asignaciones.</p>
+                            </div>
+                            <button class="btn btn-light" id="btn-view-all">
+                                Ver todos
+                            </button>
+                        </div>
+
+                        <div class="search-box">
+                            <span>⌕</span>
+                            <input
+                                type="search"
+                                id="search-input"
+                                placeholder="Buscar por código o apellido..."
+                            >
+                        </div>
+
+                        <div id="records-list" class="records-list"></div>
+                    </section>
+
+                    <aside class="panel daily-panel">
+                        <h2>Previsión del día</h2>
+                        <p class="panel-description">
+                            Ajusta la cantidad de raciones disponibles.
+                        </p>
+
+                        <label for="planned-input">Raciones previstas</label>
+                        <input
+                            id="planned-input"
+                            type="number"
+                            min="1"
+                            max="10000"
+                            value="180"
+                        >
+
+                        <button class="btn btn-primary btn-full" id="btn-update-planned">
+                            Actualizar previsión
+                        </button>
+
+                        <p id="planned-message" class="message" aria-live="polite"></p>
+
+                        <div class="progress-section">
+                            <div class="progress-label">
+                                <span>Raciones asignadas</span>
+                                <strong id="progress-percent">0%</strong>
+                            </div>
+                            <div class="progress-track">
+                                <div id="progress-bar" class="progress-bar"></div>
+                            </div>
+                        </div>
+                    </aside>
+
+                </div>
+            </section>
+
+            <!-- PANTALLA DE REGISTROS -->
+            <section id="screen-records" class="screen">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Control de raciones</h2>
+                            <p>Todos los registros de la jornada.</p>
+                        </div>
+                        <button class="btn btn-primary" id="btn-new-records">
+                            + Nueva asignación
+                        </button>
+                    </div>
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input
+                            type="search"
+                            id="search-input-all"
+                            placeholder="Buscar por código o apellido..."
+                        >
+                    </div>
+
+                    <div id="all-records-list" class="records-list"></div>
+                </div>
+            </section>
+
+            <!-- FORMULARIO -->
+            <section id="screen-form" class="screen">
+                <div class="panel form-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Nueva asignación</h2>
+                            <p>Registra las raciones solicitadas por un hogar.</p>
+                        </div>
+                        <button class="btn btn-light" id="btn-close-form">
+                            Volver
+                        </button>
+                    </div>
+
+                    <form id="ration-form">
+                        <div id="form-error" class="error-message" hidden></div>
+
+                        <div class="form-grid">
+                            <label class="field">
+                                Código del hogar *
+                                <input
+                                    id="household-code"
+                                    type="text"
+                                    placeholder="Ej. HOG-001"
+                                    required
+                                >
+                            </label>
+
+                            <label class="field">
+                                Apellido o referencia ficticia
+                                <input
+                                    id="household-name"
+                                    type="text"
+                                    placeholder="Ej. Familia Norte"
+                                >
+                            </label>
+
+                            <label class="field">
+                                Cantidad de raciones *
+                                <input
+                                    id="ration-qty"
+                                    type="number"
+                                    min="1"
+                                    step="1"
+                                    value="1"
+                                    required
+                                >
+                            </label>
+
+                            <label class="field">
+                                Estado inicial
+                                <select id="ration-status">
+                                    <option value="Confirmado">Confirmado</option>
+                                    <option value="Entregado">Entregado</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <label class="checkbox-field">
+                            <input id="third-party-check" type="checkbox">
+                            <span>Retiro por un tercero</span>
+                        </label>
+
+                        <label class="field" id="third-party-field" hidden>
+                            Identificador ficticio de quien retira *
+                            <input
+                                id="third-party-name"
+                                type="text"
+                                placeholder="Ej. Tercero-01"
+                            >
+                        </label>
+
+                        <div class="form-actions">
+                            <button class="btn btn-primary" type="submit">
+                                Guardar asignación
+                            </button>
+                            <button class="btn btn-light" type="button" id="btn-cancel">
+                                Cancelar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- CONFIRMACIÓN -->
+            <section id="screen-confirm" class="screen">
+                <div class="panel confirmation-panel">
+                    <div class="success-icon">✓</div>
+                    <h2>Registro guardado</h2>
+                    <p>La asignación se registró correctamente.</p>
+
+                    <dl id="confirm-summary" class="summary-box"></dl>
+
+                    <div class="form-actions">
+                        <button class="btn btn-primary" id="btn-another">
+                            Registrar otra ración
+                        </button>
+                        <button class="btn btn-light" id="btn-confirm-home">
+                            Volver al panel
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="footer">
+                Comedor Comunitario · Sistema de demostración con datos ficticios
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
